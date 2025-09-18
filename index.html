@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aluguel de Quartos</title>
+</head>
+<body>
+  <h2>Aluguel de Quartos</h2>
+
+  <p>Quantos quartos serão alugados? (máximo 10)</p>
+  <input type="number" id="quantidade" min="1" max="10" />
+  <button onclick="começar()">Começar</button>
+
+  <div id="cadastro"></div>
+
+  <h3>Quartos ocupados:</h3>
+  <pre id="resultado"></pre>
+
+  <script>
+    let quartos = new Array(10).fill(null); // Lista de quartos
+    let contador = 0;
+
+    function começar() {
+      let quantidade = Number(document.getElementById('quantidade').value);
+      if (quantidade < 1 || quantidade > 10) {
+        alert('Por favor, insira um número entre 1 e 10.');
+        return;
+      }
+      contador = 0;
+      mostrarCadastro();
+    }
+
+    function mostrarCadastro() {
+      if (contador < Number(document.getElementById('quantidade').value)) {
+        document.getElementById('cadastro').innerHTML = `
+          <p>Cadastro do estudante ${contador + 1}</p>
+          <label>Quarto (0-9): </label>
+          <input type="number" id="quarto" min="0" max="9"><br>
+          <label>Nome: </label>
+          <input type="text" id="nome"><br>
+          <label>Email: </label>
+          <input type="text" id="email"><br>
+          <button onclick="cadastrar()">Cadastrar</button>
+        `;
+      } else {
+        mostrarResultado();
+      }
+    }
+
+    function cadastrar() {
+      let quarto = Number(document.getElementById('quarto').value);
+      let nome = document.getElementById('nome').value;
+      let email = document.getElementById('email').value;
+
+      if (quarto < 0 || quarto > 9 || nome === "" || email === "") {
+        alert('Preencha todos os campos corretamente!');
+        return;
+      }
+      if (quartos[quarto] !== null) {
+        alert('Esse quarto já está ocupado!');
+        return;
+      }
+
+      quartos[quarto] = { nome, email };
+      contador++;
+      mostrarCadastro();
+    }
+
+    function mostrarResultado() {
+      let resultado = "";
+      for (let i = 0; i < quartos.length; i++) {
+        if (quartos[i] !== null) {
+          resultado += `Quarto ${i}: ${quartos[i].nome}, ${quartos[i].email}\n`;
+        }
+      }
+      document.getElementById('resultado').textContent = resultado;
+    }
+  </script>
+</body>
+</html>
